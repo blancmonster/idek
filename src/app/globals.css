@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf9f5;
+  --foreground: #1b1c1a;
+  
+  --primary: #70585b;
+  --primary-container: #fadadd;
+  --secondary: #735c00;
+  --secondary-container: #fed65b;
+  --surface: #fbf9f5;
+  --surface-container-low: #f5f3ef;
+  --surface-container-high: #eae8e4;
+  --on-surface-variant: #4f4445;
+  --error: #ba1a1a;
+}
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-surface: var(--surface);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-error: var(--error);
+  
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Base styling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Ambient Floating Particles */
+@keyframes float-up {
+  0% {
+    transform: translateY(105vh) translateX(0) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(var(--float-x, 20px)) scale(1.1) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: fixed;
+  bottom: -10%;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-up linear infinite;
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  background: rgba(251, 249, 245, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(250, 218, 221, 0.5);
+}
+
+.dark .glass-panel {
+  background: rgba(27, 28, 26, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(222, 191, 194, 0.15);
+}
+
+.cloud-shadow {
+  box-shadow: 0 20px 45px rgba(250, 218, 221, 0.45);
+}
+
+.glow-effect {
+  box-shadow: 0 0 25px rgba(254, 214, 91, 0.45);
+}
+
+.glow-heart {
+  filter: drop-shadow(0 0 8px rgba(250, 218, 221, 0.8));
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Drag key animations */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.animate-wiggle {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+/* Custom Polaroid Tilt */
+.rotate-slight-right { transform: rotate(2deg); }
+.rotate-slight-left { transform: rotate(-2deg); }
+.rotate-more-right { transform: rotate(4deg); }
